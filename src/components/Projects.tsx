@@ -35,7 +35,7 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" style={{ backgroundColor: '#FFFFFF', position: 'relative' }}>
+    <section id="projects" style={{ backgroundColor: 'var(--section-bg-4)', position: 'relative' }}>
       <div className="container">
         <h2 className="section-title">Selected Projects.</h2>
         
@@ -51,10 +51,11 @@ const Projects = () => {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ scale: 1.05 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               style={{
-                backgroundColor: 'var(--bg-color)',
+                backgroundColor: 'var(--card-bg)',
                 padding: '2rem',
                 borderRadius: '16px',
                 border: '1px solid var(--border-color)',
@@ -88,7 +89,7 @@ const Projects = () => {
                   <span key={i} style={{
                     fontSize: '0.8rem',
                     padding: '0.3rem 0.8rem',
-                    backgroundColor: 'rgba(214, 203, 183, 0.2)',
+                    backgroundColor: 'var(--bg-color)',
                     color: 'var(--text-primary)',
                     borderRadius: '99px',
                     fontWeight: 500

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const About = () => {
   return (
-    <section id="about" style={{ backgroundColor: '#FFFFFF', position: 'relative' }}>
+    <section id="about" style={{ backgroundColor: 'var(--section-bg-2)', position: 'relative' }}>
       <div className="container">
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
@@ -22,7 +22,7 @@ const About = () => {
             </p>
             <div style={{
               padding: '2rem',
-              backgroundColor: 'var(--bg-color)',
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
               borderRadius: '16px',
               border: '1px solid var(--border-color)',
               marginTop: '1rem'

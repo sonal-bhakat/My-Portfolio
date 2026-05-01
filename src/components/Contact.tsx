@@ -4,7 +4,7 @@ import { FaLinkedin, FaGithub } from 'react-icons/fa';
 
 const Contact = () => {
   return (
-    <section id="contact" style={{ backgroundColor: '#FFFFFF', paddingBottom: '4rem' }}>
+    <section id="contact" style={{ backgroundColor: 'var(--section-bg-2)', paddingBottom: '4rem' }}>
       <div className="container">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -16,7 +16,7 @@ const Contact = () => {
             margin: '0 auto',
             textAlign: 'center',
             padding: '4rem 2rem',
-            backgroundColor: 'var(--bg-color)',
+            backgroundColor: 'var(--card-bg)',
             borderRadius: '24px',
             border: '1px solid var(--border-color)'
           }}

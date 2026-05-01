@@ -13,7 +13,7 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" style={{ backgroundColor: 'var(--bg-color)', position: 'relative' }}>
+    <section id="skills" style={{ backgroundColor: 'var(--section-bg-1)', position: 'relative' }}>
       <div className="container">
         <h2 className="section-title">Skills.</h2>
         
@@ -37,27 +37,33 @@ const Skills = () => {
                 {category.title}
               </h3>
               
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-                {category.skills.map((skill, i) => (
-                  <motion.div
-                    key={i}
-                    whileHover={{ scale: 1.05, backgroundColor: 'var(--accent-color)', color: '#fff' }}
-                    style={{
-                      padding: '0.8rem 1.5rem',
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid var(--border-color)',
-                      borderRadius: '99px',
-                      fontSize: '1rem',
-                      fontWeight: 500,
-                      color: 'var(--text-primary)',
-                      cursor: 'default',
-                      transition: 'all 0.2s ease',
-                      boxShadow: '0 2px 10px rgba(0,0,0,0.02)'
-                    }}
-                  >
-                    {skill}
-                  </motion.div>
-                ))}
+              <div style={{ padding: '1rem 0' }}>
+                <div className="marquee-container">
+                  <div className={`marquee-content ${index % 2 === 0 ? "left" : "right"}`}>
+                    {/* Render skills twice for seamless loop */}
+                    {[...category.skills, ...category.skills, ...category.skills].map((skill, i) => (
+                      <motion.div
+                        key={i}
+                        whileHover={{ scale: 1.05, backgroundColor: 'var(--accent-color)', color: '#fff' }}
+                        style={{
+                          padding: '0.8rem 1.5rem',
+                          margin: '0 0.8rem',
+                          backgroundColor: '#FFFFFF',
+                          border: '1px solid var(--border-color)',
+                          borderRadius: '99px',
+                          fontSize: '1.1rem',
+                          fontWeight: 500,
+                          color: 'var(--text-primary)',
+                          cursor: 'default',
+                          transition: 'all 0.2s ease',
+                          boxShadow: '0 4px 15px rgba(0,0,0,0.03)'
+                        }}
+                      >
+                        {skill}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </motion.div>
           ))}

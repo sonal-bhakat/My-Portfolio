@@ -25,7 +25,7 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" style={{ backgroundColor: 'var(--bg-color)', position: 'relative' }}>
+    <section id="experience" style={{ backgroundColor: 'var(--section-bg-3)', position: 'relative' }}>
       <div className="container">
         <h2 className="section-title">Experience.</h2>
         

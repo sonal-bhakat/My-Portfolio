@@ -1,13 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-color: #FDFBF7; /* Very soft warm off-white */
-  --text-primary: #3A3A3A; /* Soft charcoal */
-  --text-secondary: #71717A; /* Muted grey */
-  --accent-color: #D6CBB7; /* Warm beige / latte */
-  --accent-hover: #C5B8A2;
-  --card-bg: #FFFFFF;
-  --border-color: #EAE6DF;
+  /* Soft Clean Girl Pink Palette */
+  --bg-color: #FFF5F8; /* Base very light pink */
+  --text-primary: #4A3338; /* Soft deep maroon for contrast */
+  --text-secondary: #8C6A71; /* Dusty rose for secondary text */
+  --accent-color: #F9A8BA; /* Vibrant soft pink for accents */
+  --accent-hover: #F2859B;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --border-color: #FADCE2;
+
+  /* Different shades of pink for sections */
+  --section-bg-1: #FFF5F8; /* Lightest blush */
+  --section-bg-2: #FFECF1; /* Soft pink */
+  --section-bg-3: #FFE3EA; /* Medium blush */
+  --section-bg-4: #FFD9E2; /* Deeper blush */
 }
 
 * {
@@ -29,6 +36,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@media (min-width: 768px) {
+  body, a, button, .btn {
+    cursor: none !important;
+  }
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -40,10 +53,10 @@ ul {
 
 /* Glassmorphism utility */
 .glass {
-  background: rgba(253, 251, 247, 0.8);
+  background: rgba(255, 245, 248, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(234, 230, 223, 0.5);
+  border-bottom: 1px solid rgba(250, 220, 226, 0.5);
 }
 
 /* Container */
@@ -56,6 +69,7 @@ ul {
 /* Sections */
 section {
   padding: 6rem 0;
+  transition: background-color 0.5s ease;
 }
 
 .section-title {
@@ -72,34 +86,37 @@ section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
+  padding: 0.8rem 1.8rem;
   border-radius: 9999px;
   font-weight: 500;
   transition: all 0.3s ease;
   cursor: pointer;
   border: none;
   gap: 0.5rem;
+  font-size: 1rem;
 }
 
 .btn-primary {
   background-color: var(--text-primary);
-  color: var(--bg-color);
+  color: #FFF;
+  box-shadow: 0 4px 15px rgba(74, 51, 56, 0.2);
 }
 
 .btn-primary:hover {
-  background-color: #1A1A1A;
-  transform: translateY(-2px);
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(242, 133, 155, 0.4);
 }
 
 .btn-outline {
-  background-color: transparent;
+  background-color: rgba(255,255,255,0.5);
   color: var(--text-primary);
   border: 1px solid var(--text-primary);
 }
 
 .btn-outline:hover {
   background-color: var(--text-primary);
-  color: var(--bg-color);
+  color: #FFF;
 }
 
 /* Hide scrollbar for clean look */
@@ -115,4 +132,30 @@ section {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-hover);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+.marquee-content {
+  display: flex;
+  width: max-content;
+}
+.marquee-content.left {
+  animation: marquee 30s linear infinite;
+}
+.marquee-content.right {
+  animation: marquee-reverse 30s linear infinite;
 }

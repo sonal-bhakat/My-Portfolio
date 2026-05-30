@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Download, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
   // Staggered text animation variants
@@ -87,9 +87,6 @@ const Hero = () => {
           <motion.div variants={itemVars} style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="#projects" className="btn btn-primary">
               View Work <ArrowRight size={18} />
-            </a>
-            <a href="#" className="btn btn-outline" onClick={(e) => e.preventDefault()}>
-              Resume <Download size={18} />
             </a>
           </motion.div>
         </motion.div>
